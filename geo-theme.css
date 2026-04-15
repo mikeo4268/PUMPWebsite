@@ -1,0 +1,715 @@
+/* ═══════════════════════════════════════════════════════════════
+   PUMP PITCH — Petroleum / O&G Visual Theme Layer
+   Stratigraphic backgrounds (Option A) + Industrial SVG (Option B)
+   Pure additive layer — no layout changes
+════════════════════════════════════════════════════════════════ */
+
+/* ─── Formation color palette (dark mode) ──────────────────────
+   Depths: shallow sand → shale → limestone → deeper pay zone
+────────────────────────────────────────────────────────────────*/
+:root, [data-theme="dark"] {
+  --strat-sand:      rgba(180, 120, 40,  0.07);   /* shallow sandstone band */
+  --strat-shale:     rgba(60,  80,  90,  0.09);   /* shale layer */
+  --strat-lime:      rgba(100, 130, 110, 0.06);   /* limestone */
+  --strat-pay:       rgba(200, 110, 20,  0.08);   /* pay zone — orange tint */
+  --strat-line:      rgba(255, 255, 255, 0.04);   /* lamination line */
+  --strat-line-warm: rgba(200, 120, 30,  0.12);   /* warmer stratum accent */
+}
+
+[data-theme="light"] {
+  --strat-sand:      rgba(160, 100, 20,  0.05);
+  --strat-shale:     rgba(60,  80,  90,  0.05);
+  --strat-lime:      rgba(80,  110, 90,  0.04);
+  --strat-pay:       rgba(180, 90,  10,  0.06);
+  --strat-line:      rgba(0,   0,   0,   0.04);
+  --strat-line-warm: rgba(160, 90,  10,  0.10);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   COVER SLIDE — pump jack silhouette + strat bands
+════════════════════════════════════════════════════════════════ */
+
+/* Stratigraphic band overlay on cover */
+.slide-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    /* Formation bands — subtle horizontal sediment layers */
+    linear-gradient(180deg,
+      transparent              0%,
+      var(--strat-sand)        12%,
+      transparent              18%,
+      var(--strat-shale)       30%,
+      transparent              38%,
+      var(--strat-lime)        52%,
+      transparent              60%,
+      var(--strat-pay)         74%,
+      transparent              82%,
+      var(--strat-shale)       90%,
+      transparent              100%
+    );
+}
+
+/* Thin lamination lines across the cover */
+.slide-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent        0px,
+    transparent        38px,
+    var(--strat-line)  38px,
+    var(--strat-line)  39px,
+    transparent        39px,
+    transparent        80px,
+    var(--strat-line-warm) 80px,
+    var(--strat-line-warm) 81px
+  );
+  opacity: 0.7;
+}
+
+/* Pump jack silhouette — injected via .cover-bg */
+/* Pump jack — direct child of .slide-cover */
+.slide-cover > .cover-pumpjack {
+  position: absolute;
+  bottom: 0;
+  right: 5%;
+  /* Override base svg { max-width:100% } */
+  width: 176px !important;
+  max-width: 176px !important;
+  height: 272px !important;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .cover-pumpjack {
+  opacity: 0.08;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THESIS SLIDE — faint strat bands, left-side pipe accent
+════════════════════════════════════════════════════════════════ */
+
+.slide-thesis {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-thesis::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    transparent        0%,
+    var(--strat-shale) 35%,
+    transparent        50%,
+    var(--strat-lime)  70%,
+    transparent        100%
+  );
+}
+
+.slide-thesis .slide-inner { position: relative; z-index: 1; }
+
+/* Wellbore pipe trace — vertical accent line on left */
+.slide-thesis::after {
+  content: '';
+  position: absolute;
+  left: 2.5%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--strat-line-warm) 20%,
+    var(--accent) 50%,
+    var(--strat-line-warm) 80%,
+    transparent 100%
+  );
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FRAMEWORK SLIDE — deeper formation (warmer) + wellbore SVG
+════════════════════════════════════════════════════════════════ */
+
+.slide-framework {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Slightly warmer/deeper formation — we're drilling deeper */
+.slide-framework::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    var(--strat-shale)  0%,
+    transparent         20%,
+    var(--strat-pay)    40%,
+    var(--strat-pay)    60%,
+    transparent         75%,
+    var(--strat-lime)   90%,
+    transparent         100%
+  );
+}
+
+.slide-framework::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent        0px,
+    transparent        44px,
+    var(--strat-line)  44px,
+    var(--strat-line)  45px
+  );
+  opacity: 0.5;
+}
+
+.slide-framework .slide-inner { position: relative; z-index: 1; }
+
+/* Wellbore cross-section diagram — background ornament only */
+.wellbore-wrap {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+  width: 56px;   /* fixed small width — purely decorative */
+  height: 280px;
+  overflow: hidden;
+}
+
+[data-theme="light"] .wellbore-wrap { opacity: 0.07; }
+
+/* ═══════════════════════════════════════════════════════════════
+   FINANCIALS SLIDE — strat bands, deeper pay zone warmth
+════════════════════════════════════════════════════════════════ */
+
+.slide-financials {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-financials::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    transparent        0%,
+    var(--strat-sand)  15%,
+    transparent        30%,
+    var(--strat-shale) 55%,
+    transparent        70%,
+    var(--strat-pay)   85%,
+    transparent        100%
+  );
+}
+
+.slide-financials .slide-inner { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════════════════════════════
+   VALUATION SLIDE — strat formations
+════════════════════════════════════════════════════════════════ */
+
+.slide-valuation {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-valuation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    var(--strat-lime)  0%,
+    transparent        18%,
+    var(--strat-pay)   38%,
+    var(--strat-pay)   55%,
+    transparent        68%,
+    var(--strat-shale) 85%,
+    transparent        100%
+  );
+}
+
+.slide-valuation::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent        0px,
+    transparent        52px,
+    var(--strat-line)  52px,
+    var(--strat-line)  53px
+  );
+  opacity: 0.4;
+}
+
+.slide-valuation .slide-inner { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RISKS SLIDE — deepest zone, slightly darker warm tones
+════════════════════════════════════════════════════════════════ */
+
+.slide-risks {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-risks::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    var(--strat-pay)   0%,
+    transparent        15%,
+    var(--strat-shale) 40%,
+    transparent        55%,
+    var(--strat-lime)  72%,
+    transparent        88%,
+    var(--strat-pay)   100%
+  );
+}
+
+.slide-risks .slide-inner { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════════════════════════════
+   SLIDE NUMBER ICONS — pipe/valve inline icon wrapper
+════════════════════════════════════════════════════════════════ */
+
+.slide-num-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slide-num-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.7;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DEPTH GAUGE — decorative wellbore depth scale on cover
+   Shows the "descending into the formation" metaphor
+════════════════════════════════════════════════════════════════ */
+
+.depth-gauge {
+  position: absolute;
+  left: 2.5%;
+  top: 15%;
+  bottom: 15%;
+  width: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.20;
+}
+
+[data-theme="light"] .depth-gauge { opacity: 0.12; }
+
+.depth-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORMATION LABELS — subtle stratum name overlays on cover
+════════════════════════════════════════════════════════════════ */
+
+/* Formation labels are direct children of .slide-cover */
+.slide-cover > .formation-labels {
+  position: absolute;
+  left: 5.5%;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.formation-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  white-space: nowrap;
+  opacity: 0.50;
+  left: 0;
+}
+
+[data-theme="light"] .formation-label { opacity: 0.28; }
+
+/* ═══════════════════════════════════════════════════════════════
+   CHART CARD ENHANCEMENT — well log border accent
+════════════════════════════════════════════════════════════════ */
+
+.chart-card {
+  border-top: 2px solid var(--accent) !important;
+  position: relative;
+}
+
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SOTP BRIDGE CARD — pipe joint corner accents
+════════════════════════════════════════════════════════════════ */
+
+.sotp-bridge {
+  position: relative;
+}
+
+.sotp-bridge::before,
+.sotp-bridge::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: 0.5;
+}
+
+.sotp-bridge::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2px 0 0 2px;
+  border-radius: 3px 0 0 0;
+}
+
+.sotp-bridge::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 3px 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RECOMMENDATION BOX — wellhead corner bolts (decorative)
+════════════════════════════════════════════════════════════════ */
+
+.recommendation {
+  position: relative;
+}
+
+/* Corner bolt decorations */
+.recommendation::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--accent);
+  opacity: 0.12;
+  border-radius: calc(var(--radius-xl) - 4px);
+  pointer-events: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   DCF SLIDE STYLES
+════════════════════════════════════════════════════════════════ */
+
+.slide-dcf { position: relative; overflow: hidden; }
+.slide-dcf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    var(--strat-pay)   0%,
+    transparent        20%,
+    var(--strat-shale) 45%,
+    transparent        60%,
+    var(--strat-lime)  80%,
+    transparent        100%
+  );
+}
+.slide-dcf .slide-inner { position: relative; z-index: 1; }
+
+.dcf-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 16px;
+}
+.src-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 4px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.dcf-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dcf-chart-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.dcf-card-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.dcf-wacc-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  font-size: 11px;
+}
+
+.wacc-grid { display: flex; flex-direction: column; gap: 4px; }
+.wacc-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--border);
+}
+.wacc-row:last-child { border-bottom: none; }
+.wacc-total { font-weight: 700; color: var(--text); }
+.wacc-total .accent { color: var(--accent); font-size: 13px; }
+
+.assumption-list { display: flex; flex-direction: column; gap: 3px; }
+.assm-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 2px 0;
+}
+.assm-row span:last-child { color: var(--text); font-family: var(--font-mono); }
+
+/* FCF Table */
+.dcf-table-wrap {
+  margin-bottom: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.dcf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.dcf-table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: right;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.dcf-table th.dcf-label { text-align: left; }
+
+.dcf-table td {
+  text-align: right;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.dcf-table td.dcf-label {
+  text-align: left;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dcf-table tr.row-sub td { color: var(--text-faint); font-size: 10px; }
+.dcf-table tr.row-sub td.dcf-label { padding-left: 18px; }
+.dcf-table tr.row-propwr td { color: var(--chart-2); }
+.dcf-table tr.row-ebitda td { color: var(--chart-3); font-weight: 600; }
+.dcf-table tr.row-capex td { color: var(--chart-4); }
+.dcf-table tr.row-fcf td { color: var(--text); font-weight: 600; }
+.dcf-table tr.row-pv td { color: var(--accent); }
+.dcf-table tr.row-rev td { color: var(--text); }
+
+.dcf-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 16px;
+}
+
+.dcf-bridge-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.bridge-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.bridge-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 4px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+.bridge-val { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
+.bridge-val.accent { color: var(--accent); }
+.bridge-val.red { color: var(--chart-4); }
+.bridge-total { font-weight: 700; color: var(--text); border-top: 2px solid var(--border); margin-top: 4px; }
+.bridge-eq { font-weight: 700; }
+.bridge-price .bridge-val.big-price {
+  font-size: 20px;
+  color: var(--accent);
+  font-family: var(--font-display);
+}
+.bridge-xcheck { font-size: 10px; opacity: 0.7; }
+
+.dcf-disclaimer {
+  font-size: 9px;
+  color: var(--text-faint);
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+[data-theme="light"] .dcf-table tr.row-sub td { color: var(--text-muted); }
+
+/* ─── Scenario card updates — single price + assumption rows ─── */
+.sc-price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.sc-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.sc-per {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.sc-assumptions {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.sc-assm-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.sc-assm-row span:last-child { color: var(--text); }
+
+.sc-assm-total {
+  border-top: 1px solid var(--border);
+  padding-top: 3px;
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--text) !important;
+}
+
+.sc-assm-total span { color: var(--text) !important; }
+
+.sc-driver {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+.sc-source {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  opacity: 0.75;
+  margin: 0;
+}
